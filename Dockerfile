@@ -16,3 +16,6 @@ COPY --from=build /tmp/books/embedded/book/ /usr/local/apache2/htdocs/embedded/
 COPY --from=build /tmp/books/software/book/ /usr/local/apache2/htdocs/software/
 COPY ./index.html /usr/local/apache2/htdocs/
 COPY ./my-httpd.conf /usr/local/apache2/conf/httpd.conf
+
+# Sets the ServerName field in my-httpd.conf
+ENV SERVER_NAME="docs.namec.fr:443"
